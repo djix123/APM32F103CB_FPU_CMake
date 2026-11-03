@@ -8,6 +8,12 @@ Note: The FPU is a peripheral (i.e. not like an M4) and uses a library to commun
 
 ## Building:
 
+Note: ```arm-none-eabi-gcc``` must be available on your ```PATH```.
+
 i.  Create build system: ```cmake -DCMAKE_BUILD_TYPE=Debug -B build```
 
 ii. Build firmware: ```cmake --build build --target all```
+
+## Vendor library:
+
+This project uses the Geehy APM32F10x SDK V2.0.0 (https://github.com/GeehySemi/APM32F10x_SDK), vendored under ```Libraries/``` (```APM32F10x_StdPeriphDriver```, ```CMSIS/Include```, ```Device/Geehy/APM32F10x```). The device is selected with the compile definition ```APM32F103xB```. The linker script and startup file come from the SDK's ```Libraries/Device/Geehy/APM32F10x/Source/gcc``` directory. Ethernet and USB driver sources are intentionally not included.

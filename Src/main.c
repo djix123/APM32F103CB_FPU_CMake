@@ -109,8 +109,8 @@ int main(void)
  */
 void Delay(uint32_t ms)
 {
-    uint32_t delay = ticks + ms;
-    while(delay > ticks);
+    uint32_t start = ticks;
+    while((uint32_t)(ticks - start) < ms);
 }
 
 void fpu_enable(void)

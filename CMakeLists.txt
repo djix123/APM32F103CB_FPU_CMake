@@ -24,13 +24,14 @@ else()
     add_compile_options(-Os)
 endif()
 
-include_directories(Inc Drivers/APM32F10x_StdPeriphDriver/inc Drivers/CMSIS/Include Drivers/Geehy/APM32F10x/Include)
+include_directories(Inc Libraries/APM32F10x_StdPeriphDriver/inc Libraries/CMSIS/Include Libraries/Device/Geehy/APM32F10x/Include)
 
-add_definitions(-DDEBUG -DAPM32F10X_MD)
+add_definitions(-DDEBUG -DAPM32F103xB)
 
-file(GLOB_RECURSE SOURCES "Src/*.*" "Drivers/*.*" "Lib/*.*")
+file(GLOB_RECURSE SOURCES "Src/*.*" "Libraries/*.*" "Lib/*.*")
+list(FILTER SOURCES EXCLUDE REGEX ".*\.(ld|h)$")
 
-set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/STM32F103CBTx_FLASH.ld)
+set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/Libraries/Device/Geehy/APM32F10x/Source/gcc/apm32f103xb_flash.ld)
 
 add_link_options(-Wl,-gc-sections,--print-memory-usage,-Map=${PROJECT_BINARY_DIR}/${PROJECT_NAME}.map)
 add_link_options(-mcpu=cortex-m3 -mthumb -mthumb-interwork)

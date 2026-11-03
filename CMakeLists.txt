@@ -18,7 +18,11 @@ set(CMAKE_C_STANDARD 11)
 add_compile_options(-mcpu=cortex-m3 -mthumb -mthumb-interwork)
 add_compile_options(-ffunction-sections -fdata-sections -fno-common -fmessage-length=0)
 add_compile_options($<$<COMPILE_LANGUAGE:ASM>:-x$<SEMICOLON>assembler-with-cpp>)
-add_compile_options(-O0 -g)
+if(CMAKE_BUILD_TYPE STREQUAL "Debug" OR CMAKE_BUILD_TYPE STREQUAL "")
+    add_compile_options(-O0 -g)
+else()
+    add_compile_options(-Os)
+endif()
 
 include_directories(Inc Drivers/APM32F10x_StdPeriphDriver/inc Drivers/CMSIS/Include Drivers/Geehy/APM32F10x/Include)
 

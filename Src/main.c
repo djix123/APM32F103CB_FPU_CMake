@@ -81,7 +81,7 @@ int main(void)
 
     uint32_t count = 0;
     float result = 0.0f;
-    float angle = -2.0f * 3.1459f;
+    float angle = -2.0f * 3.14159f;
 
     while (1)
     {
@@ -92,8 +92,8 @@ int main(void)
         printf("Loop...%ld, sin(%0.4f) = %0.4f\r\n", count, angle, result);
 
         angle += 0.1f;
-        if(angle > 2.0f * 3.1459f) {
-            angle = -2.0f * 3.1459f;
+        if(angle > 2.0f * 3.14159f) {
+            angle = -2.0f * 3.14159f;
         }
         count++;
     }

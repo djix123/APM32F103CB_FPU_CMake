@@ -8,11 +8,17 @@ Prebuilt objects used to access the FPU peripheral. There is no source code for 
 | `fpu_sc_dot.o` | `fpu.o` in `sc_dot.lib` | `Inc/sc_dot.h` | `43f73557515e9f0587cab67497107306` |
 
 The `.lib` files are `ar` archives holding ELF objects, so `arm-none-eabi-ar x sc_math.lib` extracts `fpu.o`.
-Each object above was compared with the `fpu.o` in a copy of the matching `.lib` file dated 2022-02-16, and the checksums were identical.
+Each object above is byte-identical to the `fpu.o` in the matching `.lib` file from SDK V1.7.
 
 ## Origin
 
-* The original download location of the `.lib` files is unknown, and their licence terms are not recorded.
-* The API matches the headers in Geehy's FPU example, `Examples/Board_APM32F103_Mini/FPU/FPU_Math`
-  in the [APM32F10x SDK](https://github.com/GeehySemi/APM32F10x_SDK), so they are likely Geehy's libraries.
-* The SDK V2.0.0 checkout examined for this project contained the headers and project files but not the `.lib` files.
+* The `.lib` files are in `Examples/FPU/FPU_Math/Source/` of Geehy's APM32F10x SDK V1.7:
+  <https://global.geehy.com/uploads/tool/APM32F10x_SDK_V1.7.zip>
+* The SDK V2.0.0 checkout examined for this project has the example's headers and project files,
+  but not the `.lib` files.
+
+## Licence
+
+SDK V1.7 is distributed under the Geehy Software Package License, Version 1.2 (06 May 2022), found in
+`GEEHY COPYRIGHT NOTICE.txt` in the package and copied into this folder. Among other conditions, it limits use to devices made by or for Geehy,
+and asks anyone redistributing the software to keep the copyright notice and disclaimer and include the licence.

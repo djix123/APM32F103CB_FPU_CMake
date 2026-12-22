@@ -89,7 +89,7 @@ int main(void)
         apm_led_toggle();
 
         result = sc_math_sin(angle);
-        printf("Loop...%ld, sin(%0.4f) = %0.4f\r\n", count, angle, result);
+        printf("Loop...%lu, sin(%0.4f) = %0.4f\r\n", count, angle, result);
 
         angle += 0.1f;
         if(angle > 2.0f * 3.14159f) {

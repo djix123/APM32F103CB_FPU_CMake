@@ -29,7 +29,7 @@ include_directories(Inc Libraries/APM32F10x_StdPeriphDriver/inc Libraries/CMSIS/
 add_definitions(-DDEBUG -DAPM32F103xB)
 
 file(GLOB_RECURSE SOURCES "Src/*.*" "Libraries/*.*" "Lib/*.*")
-list(FILTER SOURCES EXCLUDE REGEX ".*\.(ld|h)$")
+list(FILTER SOURCES EXCLUDE REGEX ".*\\.(ld|h)$")
 
 set(LINKER_SCRIPT ${CMAKE_SOURCE_DIR}/Libraries/Device/Geehy/APM32F10x/Source/gcc/apm32f103xb_flash.ld)
 
